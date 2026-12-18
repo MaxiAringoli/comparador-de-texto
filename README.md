@@ -46,3 +46,11 @@ node --test tests/diff.test.js
 ```
 
 Para publicar en GitHub Pages, seleccionar la rama `main` y la carpeta raíz (`/`) como origen de publicación. No se necesita proceso de build.
+
+## Flujo de desarrollo
+
+- `main`: versión publicada en GitHub Pages; se integra desde `develop` mediante Pull Request.
+- `develop`: rama de integración; los cambios se preparan en ramas `feature/*` o `fix/*` y se incorporan mediante Pull Request.
+- No realizar pushes directos, force push ni eliminar las ramas permanentes.
+- El workflow `CI` ejecuta verificaciones de sintaxis y las pruebas de Node.js 24 en Pull Requests hacia ambas ramas y en pushes a las ramas permanentes. No instala dependencias de la aplicación.
+- Las fusiones las realiza el propietario del repositorio después de validar el CI; no se requieren aprobaciones de terceros mientras haya un único desarrollador.
