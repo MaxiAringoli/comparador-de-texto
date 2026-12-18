@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f4ed">
+  <meta name="description" content="Compará dos textos y encontrá sus diferencias línea por línea, palabra por palabra o carácter por carácter. Todo se procesa en tu navegador.">
+  <title>Comparador de texto · Adorable Puente</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script src="diff.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="./" aria-label="Comparador de texto, inicio">
+        <span class="brand-mark" aria-hidden="true"><span>−</span><span>+</span></span>
+        <span><strong>Comparador de texto</strong><small>Adorable Puente</small></span>
+      </a>
+      <div class="header-actions">
+        <a class="source-link" href="https://github.com/MaxiAringoli/comparador-de-texto" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+        <button class="theme-button" id="theme" type="button" aria-label="Activar modo oscuro" title="Cambiar tema"><span aria-hidden="true">☾</span></button>
+      </div>
+    </div>
+  </header>
+  <main class="workspace">
+    <section class="intro" aria-labelledby="title">
+      <div><h1 id="title">Encontrá <em>las diferencias.</em></h1><p>Compará cualquier texto, documento o fragmento de código, sin salir de tu navegador.</p></div>
+      <div class="privacy"><span aria-hidden="true">✓</span> Procesamiento 100% local</div>
+    </section>
+    <section class="editor-section" aria-label="Textos a comparar">
+      <div class="editor-top"><h2>Textos a comparar</h2><div class="button-group"><button class="quiet" id="example" type="button">Probar ejemplo</button><button class="quiet" id="swap" type="button"><span aria-hidden="true">⇄</span> Intercambiar</button></div></div>
+      <div class="editors">
+        <article class="editor-card" id="original-card">
+          <div class="editor-head"><label for="original"><span class="version-mark old" aria-hidden="true">−</span> Texto original</label><div class="editor-actions"><button type="button" class="quiet" data-load="original">Abrir archivo</button><button type="button" class="quiet" data-clear="original" aria-label="Borrar texto original">Borrar</button></div></div>
+          <textarea id="original" placeholder="Pegá o escribí el texto original…" spellcheck="false" autocapitalize="off" autocorrect="off" aria-describedby="original-count"></textarea>
+          <input type="file" id="original-file" hidden>
+          <div class="editor-foot"><span id="original-count">0 líneas · 0 caracteres</span><span class="file-name" id="original-name"></span></div>
+        </article>
+        <article class="editor-card" id="modified-card">
+          <div class="editor-head"><label for="modified"><span class="version-mark new" aria-hidden="true">+</span> Texto modificado</label><div class="editor-actions"><button type="button" class="quiet" data-load="modified">Abrir archivo</button><button type="button" class="quiet" data-clear="modified" aria-label="Borrar texto modificado">Borrar</button></div></div>
+          <textarea id="modified" placeholder="Pegá o escribí la nueva versión…" spellcheck="false" autocapitalize="off" autocorrect="off" aria-describedby="modified-count"></textarea>
+          <input type="file" id="modified-file" hidden>
+          <div class="editor-foot"><span id="modified-count">0 líneas · 0 caracteres</span><span class="file-name" id="modified-name"></span></div>
+        </article>
+      </div>
+      <div class="compare-controls">
+        <div class="comparison-options">
+          <label class="select-label" for="precision">Precisión <select id="precision"><option value="smart">Inteligente</option><option value="char">Caracteres</option><option value="word">Palabras</option><option value="line">Líneas</option></select></label>
+          <label class="check"><input id="ignore-case" type="checkbox"> Ignorar mayúsculas</label>
+          <label class="check"><input id="ignore-space" type="checkbox"> Ignorar espacios y tabulaciones</label>
+          <label class="check"><input id="live" type="checkbox" checked> Actualizar al editar</label>
+        </div>
+        <button class="primary" type="button" id="compare">Comparar textos <span aria-hidden="true">→</span></button>
+      </div>
+      <p class="feedback" id="feedback" role="status" aria-live="polite"></p>
+    </section>
+    <section class="results" id="results" aria-labelledby="results-title" hidden>
+      <div class="result-heading"><div><h2 id="results-title" tabindex="-1">Resultado de la comparación</h2><p id="result-description" aria-live="polite"></p></div><div class="button-group"><button class="secondary" id="copy" type="button">Copiar diferencias</button><button class="secondary" id="download" type="button">Descargar .txt <span aria-hidden="true">↓</span></button></div></div>
+      <div class="stats" aria-label="Resumen de líneas">
+        <div class="stat"><span class="stat-indicator added" aria-hidden="true">+</span><div><strong id="added-count">0</strong><span>Agregadas</span></div></div>
+        <div class="stat"><span class="stat-indicator removed" aria-hidden="true">−</span><div><strong id="removed-count">0</strong><span>Eliminadas</span></div></div>
+        <div class="stat"><span class="stat-indicator changed" aria-hidden="true">~</span><div><strong id="changed-count">0</strong><span>Modificadas</span></div></div>
+        <div class="stat"><span class="stat-indicator equal" aria-hidden="true">=</span><div><strong id="equal-count">0</strong><span>Sin cambios</span></div></div>
+      </div>
+      <div class="result-card">
+        <div class="result-toolbar">
+          <div class="view-toggle" role="group" aria-label="Vista de diferencias"><button data-view="split" aria-pressed="true" type="button">Lado a lado</button><button data-view="unified" aria-pressed="false" type="button">Unificada</button></div>
+          <div class="result-options"><label class="check"><input id="only-changes" type="checkbox"> Solo cambios</label><label class="check"><input id="invisibles" type="checkbox"> Ver espacios</label><label class="check"><input id="wrap" type="checkbox" checked> Ajustar líneas</label></div>
+          <div class="change-nav"><button id="prev" type="button" aria-label="Cambio anterior" title="Cambio anterior">↑</button><span id="position" aria-live="polite">0 de 0</span><button id="next" type="button" aria-label="Siguiente cambio" title="Siguiente cambio">↓</button></div>
+        </div>
+        <div class="diff-scroll" id="diff-scroll" tabindex="0" aria-label="Diferencias de los textos">
+          <div class="diff-head" id="diff-head"></div>
+          <div id="diff-body" class="diff-body"></div>
+        </div>
+        <div class="legend"><span><i class="swatch removed"></i> Eliminado</span><span><i class="swatch added"></i> Agregado</span><span><i class="swatch changed"></i> Zona modificada</span><span id="approximation" class="warning" hidden>Comparación simplificada en bloques muy grandes.</span></div>
+      </div>
+    </section>
+    <footer class="footer"><span>Adorable Puente · Comparador de texto</span><span>v1.0.0 · Sin cuentas ni almacenamiento de tus textos</span></footer>
+  </main>
+</body>
+</html>
